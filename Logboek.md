@@ -6,7 +6,7 @@
 
 **Wat heb ik gedaan?**
 
-Vandaag was ik niet aanwezig op locatie, vanwege andere vakken die ik moet herkansen. In de avond ben ik aan de slag gegaan met de dataset en heb de dataset eerst bestudeerd. In de dataset zitten er een aantal vragen die niet van toegevoegde waarde zijn. Deze heb ik eruit gefilterd door een function `filterKeyByReference` geschreven die key/value pairs die niet van toegevoegde waarde zijn eruit gefilterd. Hierna heb ik nog wat onderzoek gedaan naar functional programming en het boek [mostly-adequate-guide-to-functional-programming](https://mostly-adequate.gitbook.io/mostly-adequate-guide/) gelezen.
+Vandaag was ik niet aanwezig op locatie, vanwege andere vakken die ik moet herkansen. In de avond ben ik aan de slag gegaan met de dataset en heb de dataset eerst bestudeerd. In de dataset zitten er een aantal vragen die niet van toegevoegde waarde zijn. Hierna heb ik nog wat onderzoek gedaan naar functional programming en het boek [mostly-adequate-guide-to-functional-programming](https://mostly-adequate.gitbook.io/mostly-adequate-guide/) gelezen.
 
 **Waar loop ik tegen aan?** 
 
@@ -20,7 +20,7 @@ Morgen ga ik verder aan de slag met het opschonen van de data. Een todo voor mor
 
 **Wat heb ik gedaan?**
 
-Het was me vandaag gelukt om te `keys` te hernoemen naar een value die korter is en makkelijker te lezen. De function is dit moment best wel imperative geschreven, dus deze function moet ik nog refactoren om meer declarative en herbruikbaar te maken.
+Het was me gister gelukt om de `keys` te hernoemen naar een value die korter is en makkelijker te lezen. De function is dit moment best wel imperative geschreven, dus deze function moet ik nog refactoren om meer declarative en herbruikbaar te maken.
 
 **Waar loop ik tegen aan?**
 
@@ -28,15 +28,21 @@ Ik merk dat het schrijven van declarative code een andere manier van logica vere
 
 **Wat ga ik morgen doen?**
 
-Het refactoren van de `filterKeyByReference` function naar een meer declarative stijl en de function ook herbruikbaar maken voor andere use cases.
+Het refactoren van de `renameKeys` function naar een meer declarative stijl en de function ook herbruikbaar maken voor andere use cases.
 
 ### Woensdag
 
 **Wat heb ik gedaan?**
 
-**Waar loop ik tegen aan?** 
+Vandaag was ik niet aanwezig op locatie, vanwege andere vakken die ik moet herkansen. Ik heb thuis met name onderzoek gedaan naar `array.prototype.reduce`, `Object.prototype.entries`, `Object.prototype.keys` om een meer declarative function te schrijven. Het was me uiteindelijk gelukt om een function te schrijven die meer declarative is. Nu hoef ik alleen de `key` value en de `newName`  in de arguments door te geven om een `key` name te hernoemen. 
+
+**Waar loop ik tegen aan?**
+
+Op dit moment nog tegen niks.
 
 **Wat ga ik morgen doen?**
+
+Morgen ga ik nog verder met het opschonen van de data. De `value` van een key moet nog naar lowercase veranderd worden. De `values` van de `Welke kleur kledingstukken heb je aan vandaag? (Meerdere antwoorden mogelijk natuurlijk...)` property moeten nog in een array geplaatst worden en verder moeten de `undefined` antwoorden nog geconvert worden naar een bruikbaar antwoord. 
 
 ### Donderdag
 
