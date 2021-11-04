@@ -272,9 +272,9 @@ Hiervoor heb ik de volgende bronnen gebruikt:
 
 ## Wat heb ik geleerd?
 
-Tijdens dit vak heb ik veel geleerd over Functional Programming patterns. Dit vak had ik ook vorig jaar gevolgd, maar toen begreep ik er nog niet veel van omdat mijn JS skills nog op beginner level waren. Dit jaar had ik het anders aangepakt door veel in mijn vrije tijd over Functional Programming te lezen en de principes vervolgen toe te passen op de dataset. Het project zelf heb ik express klein gehouden, omdat mijn prioriteit lag op het leren van de principes van Functional Programming en hoe ik deze in de praktijk toepas. 
+Tijdens dit vak heb ik veel geleerd over Functional Programming patterns. Dit vak had ik ook vorig jaar gevolgd, maar toen begreep ik er nog niet veel van omdat mijn JS skills nog op beginner level waren. Dit jaar had ik het anders aangepakt door in mijn vrije tijd veel over Functional Programming te lezen en de principes vervolgen toe te passen op de dataset. Het project zelf heb ik express klein gehouden, omdat mijn prioriteit lag op het leren van de principes van Functional Programming en hoe ik deze in de praktijk toepas. 
 
-Het muntje viel voor mij echt toen ik begreep hoe je `Currying` en `Partial Application` toe kan passen. Doormiddel van Currying en Partial Application kan ik van bestaande curried functions, nieuwe functions maken door Partial Application toe te passen. Deze partially applied functions kan ik vervolgens composen om complexe functions te schrijven die in een grotere taak vervullen.
+Het muntje viel voor mij echt toen ik begreep hoe je `Currying` en `Partial Application` toe kan passen. Doormiddel van Currying en Partial Application kan ik van bestaande curried functions, nieuwe functions maken door Partial Application toe te passen. Deze partially applied functions kan ik vervolgens composen om complexe functions te schrijven die in een grotere specifieke taak vervullen.
 
 Daarnaast heb ik tijdens dit vak ook veel geleerd over `array.prototype.reduce`. Hiervoor begreep ik nog niet zo goed in welke situatie een reduce van pas komt en hoe de method uberhaupt in elkaar zit. Omdat de data objects bevat, was een `map` of een `filter` meestal niet de meest voor de hand liggende oplossing. Hier kwam reduce te pas en heb ik veel geleerd over hoe deze method nou precies werkt.
 
