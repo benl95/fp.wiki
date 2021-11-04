@@ -134,3 +134,142 @@ module.exports = { filterEyeColor }
 
 Nu is de function `newObj` aan filterEyeColor toegewezen. Deze function kan ik later gebruiken als ik de data wil ophalen. Doormiddel van `closure` kunnen de `props` die eerder zijn meegegeven gebruikt worden als de function `newObj` uiteindelijk wordt gecalled. 
 
+## Week 2
+
+### Maandag
+
+Vorige week heb ik de `keys` hernoemd en vervolgens de `properties` gefilterd die ik wil gebruiken. De property values bevatten echter nog `-` characters, `undefined` values, `whitespace`, zijn niet `lowercased` en kunnen sommige values beter in een `array` geplaatst worden. Om de property values op te schonen heb ik de volgende functions geschreven:
+
+```js
+function removeUndefined(obj) {
+    const notAnswered = Object.entries(obj).map(([key, val]) => [
+        key,
+        val === '' ? 'Geen antwoord' : val,
+    ]);
+
+    return Object.fromEntries(notAnswered);
+}
+
+function toLowerCase(obj) {
+    const upperCase = Object.entries(obj).map(([key, val]) => [
+        key,
+        typeof val === 'string' ? val.toLowerCase() : val,
+    ]);
+
+    return Object.fromEntries(upperCase);
+}
+
+function trimWhiteSpace(key) {
+    return function newObj(obj) {
+        const trimmed = obj[key].replace(/\s+/g, '');
+        return { ...obj, [key]: trimmed };
+    };
+}
+
+function removeDashCharacter(key) {
+    return function newObj(obj) {
+        const dashRemoved =
+            obj[key].indexOf('-') > -1 ? obj[key].replace('-', '') : obj[key];
+        return { ...obj, [key]: dashRemoved };
+    };
+}
+
+function stringToArray(reference) {
+    return function newObj(obj) {
+        const toArray = Object.entries(obj).map(([key, val]) => [
+            key,
+            obj[reference] === obj[key]
+                ? obj[key].toLowerCase().split(' ')
+                : val,
+        ]);
+
+        return Object.fromEntries(toArray);
+    };
+}
+```
+
+Nu bevatten de antwoorden geen '-' characters, white space, undefined values en zijn de antwoorden die beter in een list geplaatst kunnen worden in een array geplaatst.
+
+De data is dan als volgende opgeschoond:
+
+```js
+// Van:
+{
+ eyeColor: 'groen - grijs',
+ clothesWearingToday: 'zwart, blauw, grijs',
+}
+
+// Naar:
+{
+ eyeColor: 'groengrijs',
+ clothesWearingToday: ['zwart', 'blauw', 'grijs'],
+}
+```
+
+## Dinsdag
+
+De values voor de property eyeColor wou ik vandaag graag converten naar een HEX Color. Dit heb ik gedaan door een function te schrijven die een string value naar een HEX value convert op basis van een referentie tabel. De function ziet er als volgt uit:
+
+```js
+const referenceTable = {
+    blauw: '#0000FF',
+    groen: '#00b300',
+    bruin: '#a52a2a',
+    grijs: '#808080',
+    groengrijs: '#0d98ba',
+    groenblauw: '#1f3438',
+}
+
+function stringToHex(reference) {
+    return function keyName(key) {
+        return function newObj(obj) {
+            const matched = Object.keys(reference).find(
+                (element) => element === obj[key]
+            );
+            return { ...obj, [key]: reference[matched] };
+        };
+    };
+}
+```
+
+Ik heb dit ook meteen geprobeerd op de `clothesWearingToday` property, maar hier liep ik echter op vast.
+
+## Woensdag
+
+Tijdens het bestuderen van Functional Programming stuitte ik ook nog het principe `composition`. Dit houdt dat je meer complexe functions kunt creëeren door kleinere functions te composen. Deze functions worden bij wijze van in een soort pijplijn gegooid waarin het resultaat van elke function wordt doorgegeven naar de volgende function in de pijplijn tot dat je het gewenste resultaat krijgt.
+
+Van een internet artikel heb ik de `pipe()` function gebruikt om een function chain te creëren. Door partial application toe te passen op een aantal functions kan ik een function chain schrijven die een aantal specifieke properties opschoont. Dit ziet er als volgende uit:
+
+```js
+// Partially apply curried functions
+const trimStr = trimWhiteSpace('eyeColor');
+const removeDashStr = removeDashCharacter('eyeColor');
+const strToHex = stringToHex(colorsMap)('eyeColor');
+const renameKeys = renameKeyTo(keysMap);
+const newObj = filterInProps(propsMap);
+const clothesToArray = stringToArray('clothesWearingToday');
+
+// Function chains
+function cleanProps(x) {
+    return pipe(
+        renameKeys,
+        newObj,
+        toLowerCase,
+        removeUndefined,
+        clothesToArray
+    )(x);
+}
+
+function cleanEyeColor(x) {
+    return pipe(trimStr, removeDashStr, strToHex)(x);
+}
+```
+
+Hiervoor heb ik de volgende bronnen gebruikt:
+
+- [Compose and Pipe in JavaScript](https://betterprogramming.pub/compose-and-pipe-in-javascript-medium-d1e1b2b21f83#:~:text=In%20algebra%2C%20function%20composition%20allows,the%20function%20f%20to%20x%20.)
+- [Mostly Adequate Guide To Functional Programming - chapter 5](https://mostly-adequate.gitbook.io/mostly-adequate-guide/ch05)
+
+## Wat heb ik geleerd?
+
+
